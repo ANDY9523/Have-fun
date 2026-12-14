@@ -45,12 +45,27 @@
   }
   .music:active { transform: scale(.94); }
 </style>
+<style>
+/* ===== Have·Fun Design System v1 · christmas 专属返回按钮 ===== */
+.hf-back{
+  position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:5;display:inline-block;padding:8px 14px;border-radius:999px;text-decoration:none;
+  font:600 11px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  letter-spacing:.2em;color:rgba(170,195,220,.5);
+  border:1px solid rgba(255,255,255,.12);background:rgba(10,14,22,.45);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;animation:rise 2s ease 3.2s forwards;touch-action:manipulation;
+  transition:color .2s ease,border-color .2s ease;
+}
+.hf-back:hover{color:rgba(255,244,224,.9);border-color:rgba(255,208,138,.5);}
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div class="word">MERRY CHRISTMAS</div>
 <div class="sub">轻触屏幕 · 右下角可播放音乐</div>
 <button id="music" class="music" aria-label="播放音乐">♪</button>
+<a class="hf-back" href="index.html">← 返回工具箱</a>
 
 <script>
 (function () {

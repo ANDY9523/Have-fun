@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#0f1210">
+<meta name="theme-color" content="#0e1116">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="离线优先的个人健身记录：训练会话、组记录、休息计时与统计。数据只保存在本机浏览器。">
 <meta name="format-detection" content="telephone=no">
@@ -11,16 +11,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1210'/%3E%3Cpath d='M9 9h4v14H9zm10 0h4v14h-4zM13 14h6v4h-6z' fill='%23d9a54a'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0f1210;
-  --bg-elevated:#141815;
-  --surface:#171b18;
-  --surface-2:#1d221e;
-  --surface-3:#242a25;
-  --line:#2a302b;
-  --line-strong:#3a433b;
-  --text:#e9ede5;
-  --text-2:#aeb6aa;
-  --text-3:#838b80;
+  --bg:#0e1116;
+  --bg-elevated:#12161c;
+  --surface:#151a21;
+  --surface-2:#1b2129;
+  --surface-3:#1e242c;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.15);
+  --text:#e9eef4;
+  --text-2:#9dabb8;
+  --text-3:#697482;
   --accent:#d9a54a;
   --accent-press:#c7933a;
   --accent-ink:#181308;
@@ -32,7 +32,7 @@
   --danger-soft:rgba(215,133,123,.10);
   --danger-line:rgba(215,133,123,.38);
   --warning:#c9a06a;
-  --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --radius:12px;
   --radius-sm:9px;
@@ -918,12 +918,62 @@ body.modal-open .toast-root{top:calc(var(--safe-t) + 12px);bottom:auto}
   }
 }
 </style>
+<style>
+/* ===== Have·Fun Design System v1 · shared shell ===== */
+:root{
+  --hf-line:rgba(255,255,255,.08);
+  --hf-line-strong:rgba(255,255,255,.15);
+  --hf-text:#e9eef4;
+  --hf-text-2:#9dabb8;
+  --hf-text-3:#697482;
+  --hf-accent:#d9a54a;
+  --hf-accent-soft:rgba(217,165,74,.11);
+  --hf-accent-line:rgba(217,165,74,.48);
+  --hf-glow:rgba(217,165,74,.08);
+}
+/* 顶栏（同一家人的强线索） */
+.hf-topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 14px;border-bottom:1px solid var(--hf-line);
+  background:rgba(14,17,22,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  position:relative;z-index:20;
+}
+.hf-brand{font-size:13.5px;font-weight:800;color:var(--hf-text);text-decoration:none;white-space:nowrap;letter-spacing:.3px;}
+.hf-brand em{font-style:normal;font-weight:600;color:var(--hf-text-3);margin-left:6px;font-size:11.5px;}
+.hf-nav{display:flex;gap:4px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.hf-nav::-webkit-scrollbar{display:none;}
+.hf-nav-item{
+  flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;
+  color:var(--hf-text-2);text-decoration:none;border:1px solid transparent;
+  transition:color .15s ease,background-color .15s ease,border-color .15s ease;
+}
+.hf-nav-item:hover{color:var(--hf-text);}
+.hf-nav-item.is-active{color:var(--hf-text);background:var(--hf-accent-soft);border-color:var(--hf-accent-line);}
+/* 统一顶栏底色：覆盖原 @supports 里的硬编码旧色（后写同优先级生效） */
+.top{background:rgba(14,17,22,.94);}
+/* 通用可访问性与细节 */
+:focus-visible{outline:2px solid var(--hf-accent);outline-offset:2px;}
+::selection{background:var(--hf-accent-soft);color:var(--hf-text);}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#view">跳到主要内容</a>
 
 <div class="top">
   <div class="top-inner">
+    <nav class="hf-topbar" aria-label="工具导航">
+      <a class="hf-brand" href="index.html">Have·Fun<em>工具箱</em></a>
+      <div class="hf-nav">
+        <a class="hf-nav-item" href="index.html">玩法</a>
+        <a class="hf-nav-item" href="drink.html">喝酒</a>
+        <a class="hf-nav-item" href="compare.html">比价</a>
+        <a class="hf-nav-item is-active" href="training-log.html" aria-current="page">训练</a>
+        <a class="hf-nav-item" href="christmas.html">圣诞</a>
+      </div>
+    </nav>
     <header class="topbar">
       <div class="brand" aria-label="训练日志">
         <span class="brand-rule" aria-hidden="true"></span>

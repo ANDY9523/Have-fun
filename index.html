@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#0e1116">
 <title>无畏契约 · 玩法转盘</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -139,8 +139,112 @@
     main { padding: 0 20px 10px; }
   }
 </style>
+<style>
+/* ===== Have·Fun Design System v1 · shared shell ===== */
+:root{
+  --hf-bg:#0e1116;
+  --hf-surface:#151a21;
+  --hf-surface-2:#1b2129;
+  --hf-line:rgba(255,255,255,.08);
+  --hf-line-strong:rgba(255,255,255,.15);
+  --hf-text:#e9eef4;
+  --hf-text-2:#9dabb8;
+  --hf-text-3:#697482;
+  --hf-accent:#ff4d5f;
+  --hf-accent-soft:rgba(255,77,95,.12);
+  --hf-accent-line:rgba(255,77,95,.45);
+  --hf-glow:rgba(255,77,95,.09);
+  --hf-on-accent:#ffffff;
+  --hf-ok:#3dd68c;
+  --hf-warn:#ffd166;
+  --hf-danger:#ff6b7a;
+  --hf-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+}
+body{
+  font-family:var(--hf-font);
+  background:radial-gradient(1100px 700px at 50% -12%,var(--hf-glow),transparent 62%),var(--hf-bg);
+}
+/* 顶栏（同一家人的强线索） */
+.hf-topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 14px;border-bottom:1px solid var(--hf-line);
+  background:rgba(14,17,22,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  position:relative;z-index:20;
+}
+.hf-brand{font-size:13.5px;font-weight:800;color:var(--hf-text);text-decoration:none;white-space:nowrap;letter-spacing:.3px;}
+.hf-brand em{font-style:normal;font-weight:600;color:var(--hf-text-3);margin-left:6px;font-size:11.5px;}
+.hf-nav{display:flex;gap:4px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.hf-nav::-webkit-scrollbar{display:none;}
+.hf-nav-item{
+  flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;
+  color:var(--hf-text-2);text-decoration:none;border:1px solid transparent;
+  transition:color .15s ease,background-color .15s ease,border-color .15s ease;
+}
+.hf-nav-item:hover{color:var(--hf-text);}
+.hf-nav-item.is-active{color:var(--hf-text);background:var(--hf-accent-soft);border-color:var(--hf-accent-line);}
+/* 页头 accent 点：每页个性只在这里展示 */
+.brand h1{display:flex;align-items:center;gap:8px;}
+.brand h1::before{
+  content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;
+  background:var(--hf-accent);box-shadow:0 0 10px var(--hf-accent-line);
+}
+/* 通用可访问性与细节 */
+:focus-visible{outline:2px solid var(--hf-accent);outline-offset:2px;}
+::selection{background:var(--hf-accent-soft);color:var(--hf-text);}
+.total,.idx,.h-price,.n{font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+/* 结果卡 */
+.picked{border:1px solid var(--hf-line);background:var(--hf-surface);}
+.picked::before{background:var(--hf-accent);}
+.picked.has-result{border-color:var(--hf-accent-line);background:linear-gradient(180deg,var(--hf-accent-soft),transparent);}
+.picked .tag{background:rgba(255,255,255,.1);color:var(--hf-text-2);}
+.picked.has-result .tag{background:var(--hf-accent);color:var(--hf-on-accent);}
+.picked .desc{color:var(--hf-text-2);}
+.picked.has-result .desc{color:var(--hf-text);}
+.picked .name{color:var(--hf-text);}
+/* 按钮与筛选 */
+.icon-btn{border:1px solid var(--hf-line-strong);background:var(--hf-surface-2);color:var(--hf-text);}
+.filter-btn{border:1px solid var(--hf-line);background:var(--hf-surface);color:var(--hf-text-2);}
+.filter-btn[aria-pressed="true"]{color:var(--hf-text);border-color:var(--hf-accent-line);background:var(--hf-accent-soft);box-shadow:none;}
+.tab{border:1px solid var(--hf-line);background:var(--hf-surface);color:var(--hf-text-2);}
+.tab.active{background:var(--hf-accent);color:var(--hf-on-accent);border-color:transparent;box-shadow:0 6px 18px rgba(0,0,0,.25);}
+/* 指针改成本页 accent（轮盘其余画布色不动） */
+.pointer{border-top-color:var(--hf-accent);}
+.pointer::after{background:var(--hf-accent);}
+/* 页脚 */
+footer{color:var(--hf-text-3);}
+/* 编辑抽屉 */
+.sheet{background:var(--hf-bg);}
+.sheet-head{border-bottom:1px solid var(--hf-line);}
+.sheet-head .hint{color:var(--hf-text-3);}
+.tools button{border:1px solid var(--hf-line-strong);background:var(--hf-surface-2);color:var(--hf-text);}
+.tools button.danger{color:var(--hf-danger);border-color:rgba(255,107,122,.35);background:rgba(255,107,122,.08);}
+.item{background:var(--hf-surface);}
+.item:focus-within{border-color:var(--hf-accent-line);background:var(--hf-accent-soft);}
+.item input{color:var(--hf-text);border-bottom:1px dashed var(--hf-line-strong);}
+.item input.desc{color:var(--hf-text-2);}
+.item .idx{color:var(--hf-text-3);}
+.item .del{color:var(--hf-text-3);}
+.empty{color:var(--hf-text-3);}
+/* 品牌副文案 */
+.brand .sub{color:var(--hf-text-2);}
+.brand .sub b{color:var(--hf-accent);}
+</style>
 </head>
 <body>
+
+<nav class="hf-topbar" aria-label="工具导航">
+  <a class="hf-brand" href="index.html">Have·Fun<em>工具箱</em></a>
+  <div class="hf-nav">
+    <a class="hf-nav-item is-active" href="index.html" aria-current="page">玩法</a>
+    <a class="hf-nav-item" href="drink.html">喝酒</a>
+    <a class="hf-nav-item" href="compare.html">比价</a>
+    <a class="hf-nav-item" href="training-log.html">训练</a>
+    <a class="hf-nav-item" href="christmas.html">圣诞</a>
+  </div>
+</nav>
 
 <header>
   <div class="brand">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0e1116">
 <title>比价助手 · 输入商品名，算到手价</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -126,8 +126,112 @@
 
   footer { text-align: center; font-size: 11px; color: #566476; line-height: 1.7; margin-top: 18px; }
 </style>
+<style>
+/* ===== Have·Fun Design System v1 · shared shell ===== */
+:root{
+  --hf-bg:#0e1116;
+  --hf-surface:#151a21;
+  --hf-surface-2:#1b2129;
+  --hf-line:rgba(255,255,255,.08);
+  --hf-line-strong:rgba(255,255,255,.15);
+  --hf-text:#e9eef4;
+  --hf-text-2:#9dabb8;
+  --hf-text-3:#697482;
+  --hf-accent:#4da3ff;
+  --hf-accent-soft:rgba(77,163,255,.13);
+  --hf-accent-line:rgba(77,163,255,.45);
+  --hf-glow:rgba(77,163,255,.09);
+  --hf-on-accent:#0b1520;
+  --hf-ok:#3dd68c;
+  --hf-warn:#ffd166;
+  --hf-danger:#ff6b7a;
+  --hf-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+}
+body{
+  font-family:var(--hf-font);
+  background:radial-gradient(1100px 700px at 50% -12%,var(--hf-glow),transparent 62%),var(--hf-bg);
+}
+/* 顶栏（同一家人的强线索） */
+.hf-topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 14px;border-bottom:1px solid var(--hf-line);
+  background:rgba(14,17,22,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  position:relative;z-index:20;
+}
+.hf-brand{font-size:13.5px;font-weight:800;color:var(--hf-text);text-decoration:none;white-space:nowrap;letter-spacing:.3px;}
+.hf-brand em{font-style:normal;font-weight:600;color:var(--hf-text-3);margin-left:6px;font-size:11.5px;}
+.hf-nav{display:flex;gap:4px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.hf-nav::-webkit-scrollbar{display:none;}
+.hf-nav-item{
+  flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;
+  color:var(--hf-text-2);text-decoration:none;border:1px solid transparent;
+  transition:color .15s ease,background-color .15s ease,border-color .15s ease;
+}
+.hf-nav-item:hover{color:var(--hf-text);}
+.hf-nav-item.is-active{color:var(--hf-text);background:var(--hf-accent-soft);border-color:var(--hf-accent-line);}
+/* 通用可访问性与细节 */
+:focus-visible{outline:2px solid var(--hf-accent);outline-offset:2px;}
+::selection{background:var(--hf-accent-soft);color:var(--hf-text);}
+.total,.idx,.h-price,.n{font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+/* ===== 比价页组件覆盖 ===== */
+header h1{display:flex;align-items:center;gap:8px;}
+header h1::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--hf-accent);box-shadow:0 0 10px var(--hf-accent-line);}
+header .sub{color:var(--hf-text-2);}
+.search input{background:var(--hf-surface);border:1px solid var(--hf-line-strong);color:var(--hf-text);}
+.search input:focus{border-color:var(--hf-accent-line);}
+.search button{background:var(--hf-accent);color:var(--hf-on-accent);}
+.pf{border:1px solid var(--hf-line);background:var(--hf-surface);color:var(--hf-text);}
+.pf .hint{color:var(--hf-text-3);}
+.sec-title h2{color:var(--hf-text-2);}
+.sec-title .tip{color:var(--hf-text-3);}
+.row{border:1px solid var(--hf-line);background:var(--hf-surface);}
+.row.best{border-color:rgba(61,214,140,.5);background:rgba(61,214,140,.07);}
+.row-head .nm{color:var(--hf-text);}
+.row-head .total{color:var(--hf-text);}
+.row-head .total small{color:var(--hf-text-3);}
+.row-head .badge{background:rgba(61,214,140,.15);color:var(--hf-ok);border:1px solid rgba(61,214,140,.35);}
+.field label{color:var(--hf-text-3);}
+.field input{background:var(--hf-bg);border:1px solid var(--hf-line-strong);color:var(--hf-text);}
+.field input:focus{border-color:var(--hf-accent-line);}
+.field input::placeholder{color:var(--hf-text-3);}
+.result{border:1px solid var(--hf-accent-line);background:linear-gradient(180deg,var(--hf-accent-soft),transparent);}
+.result.empty{border-color:var(--hf-line);background:var(--hf-surface);}
+.result .big{color:var(--hf-text-2);}
+.result .win{color:var(--hf-text);}
+.result .win span{color:var(--hf-text-2);}
+.result .diff{color:var(--hf-text-2);}
+.result .advice{border-top:1px dashed var(--hf-line-strong);color:var(--hf-text-2);}
+.result .advice b{color:var(--hf-warn);}
+.actions button{border:1px solid var(--hf-line-strong);background:var(--hf-surface-2);color:var(--hf-text);}
+.actions button.primary{background:var(--hf-ok);color:#04180f;}
+.hist{background:var(--hf-surface);border:1px solid var(--hf-line);}
+.hist .h-kw{color:var(--hf-text);}
+.hist .h-sub{color:var(--hf-text-3);}
+.hist .h-price{color:var(--hf-ok);}
+.hist .h-del{color:var(--hf-text-3);}
+.import{border:1px solid var(--hf-line);background:var(--hf-surface);}
+.import textarea{background:var(--hf-bg);border:1px solid var(--hf-line-strong);color:var(--hf-text);}
+.import button{border:1px solid var(--hf-line-strong);background:var(--hf-surface-2);color:var(--hf-text);}
+.import button.ok{background:var(--hf-accent);color:var(--hf-on-accent);}
+.sec-title button.mini{border:1px solid var(--hf-line-strong);background:var(--hf-surface-2);color:var(--hf-text-2);}
+.empty-tip{color:var(--hf-text-3);}
+footer{color:var(--hf-text-3);}
+</style>
 </head>
 <body>
+<nav class="hf-topbar" aria-label="工具导航">
+  <a class="hf-brand" href="index.html">Have·Fun<em>工具箱</em></a>
+  <div class="hf-nav">
+    <a class="hf-nav-item" href="index.html">玩法</a>
+    <a class="hf-nav-item" href="drink.html">喝酒</a>
+    <a class="hf-nav-item is-active" href="compare.html" aria-current="page">比价</a>
+    <a class="hf-nav-item" href="training-log.html">训练</a>
+    <a class="hf-nav-item" href="christmas.html">圣诞</a>
+  </div>
+</nav>
 <div class="wrap">
 
   <header>
