@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PUBG 灵敏度调校台 · 鼠标实测</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101213;
+        --panel: #191c1e;
+        --well: #111416;
+        --line: #34393b;
+        --text: #f1f2ef;
+        --muted: #a6b0b4;
+        --yellow: #ffbd45;
+        --mint: #85d4be;
+        --err: #ffa68b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.55 system-ui,
+          "Microsoft YaHei",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      summary,
+      input[type="range"] {
+        cursor: pointer;
+      }
+      button,
+      select,
+      input[type="number"],
+      textarea {
+        background: var(--well);
+        border: 1px solid #41494c;
+        border-radius: 5px;
+        padding: 7px 10px;
+        min-width: 0;
+      }
+      button {
+        font-weight: 600;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+        min-height: 38px;
+      }
+      button:hover,
+      select:hover {
+        background: #2c3234;
+        border-color: #899194;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button.primary {
+        background: var(--yellow);
+        border-color: var(--yellow);
+        color: #19160e;
+      }
+      button.primary:hover {
+        background: #ffd078;
+      }
+      button.flat {
+        background: transparent;
+        border-color: transparent;
+        color: var(--muted);
+      }
+      button.flat:hover {
+        color: white;
+        background: #2b3032;
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      canvas:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--yellow);
+        outline-offset: 3px;
+      }
+      input:invalid {
+        border-color: var(--err);
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+      }
+      input[type="range"] {
+        margin: 0;
+        height: 24px;
+        accent-color: var(--yellow);
+      }
+      input[type="number"] {
+        font-family: ui-monospace, monospace;
+        font-weight: 600;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+      }
+      h2 {
+        font-size: 16px;
+      }
+      small,
+      .muted,
+      .help {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .help {
+        margin-top: 7px;
+        line-height: 1.7;
+      }
+      strong {
+        font-weight: 650;
+      }
+      .accent {
+        color: var(--yellow);
+      }
+      .error {
+        color: var(--err);
+      }
+      .good {
+        color: var(--mint);
+      }
+      .flex,
+      .between,
+      .brand,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .actions {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .shell {
+        max-width: 1280px;
+        margin: auto;
+        padding: 0 26px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #151819;
+      }
+      header .shell {
+        min-height: 76px;
+      }
+      .brand {
+        gap: 13px;
+      }
+      .brand svg {
+        width: 37px;
+        color: var(--yellow);
+      }
+      .brand b {
+        font:
+          900 23px/1 Impact,
+          "Arial Narrow",
+          sans-serif;
+        letter-spacing: -1px;
+        margin-right: 7px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 316px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+        padding-top: 22px;
+        padding-bottom: 32px;
+      }
+      .stack {
+        display: grid;
+        gap: 16px;
+        min-width: 0;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .pad {
+        padding: 18px 19px;
+      }
+      .rule {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 13px;
+        margin-bottom: 15px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .pair label,
+      .block {
+        display: block;
+        margin-bottom: 6px;
+        color: #c5ccce;
+        font-size: 13px;
+      }
+      .field + .field,
+      .field + .pair,
+      .pair + .field {
+        margin-top: 15px;
+      }
+      .compact {
+        width: 90px;
+        text-align: right;
+      }
+      select {
+        padding: 8px 5px;
+      }
+      .switch {
+        display: flex;
+        gap: 2px;
+        padding: 3px;
+        background: #101315;
+        border: 1px solid #323739;
+        border-radius: 6px;
+      }
+      .switch button {
+        flex: 1;
+        padding: 5px 10px;
+        background: transparent;
+        border: 0;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 13px;
+        min-height: 31px;
+      }
+      .switch button:hover {
+        color: white;
+      }
+      .switch button[aria-pressed="true"] {
+        background: #363c3f;
+        color: white;
+        box-shadow: 0 1px 3px #0004;
+      }
+      .switch.mode button[aria-pressed="true"] {
+        color: var(--yellow);
+      }
+      summary {
+        font-weight: 600;
+      }
+      details > summary {
+        padding: 3px 0;
+      }
+      details[open] > summary {
+        margin-bottom: 10px;
+      }
+      .minor {
+        border-top: 1px solid var(--line);
+        margin-top: 15px;
+        padding-top: 13px;
+      }
+      .smallBtn {
+        padding: 4px 9px;
+        font-size: 13px;
+        min-height: 32px;
+      }
+      .range {
+        overflow: hidden;
+      }
+      .rangeHead {
+        padding: 13px 16px;
+        flex-wrap: wrap;
+      }
+      .rangeHead h2 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .rangeHead svg {
+        color: var(--yellow);
+      }
+      .stage {
+        position: relative;
+        background: #243436;
+        isolation: isolate;
+      }
+      .stage canvas {
+        display: block;
+        width: 100%;
+        height: clamp(290px, 26vw, 360px);
+        touch-action: pan-y;
+        cursor: crosshair;
+      }
+      .hud {
+        position: absolute;
+        pointer-events: none;
+        inset: auto 0 0;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        padding: 35px 17px 13px;
+        background: linear-gradient(transparent, #070e12db);
+        gap: 12px;
+        color: white;
+        text-shadow: 0 1px 3px #000;
+      }
+      .hud small {
+        color: #e2e8e9;
+      }
+      .hud b {
+        display: block;
+        font:
+          700 22px/1.3 ui-monospace,
+          monospace;
+      }
+      .hud > div:last-child {
+        text-align: right;
+      }
+      .rangeFoot {
+        padding: 14px 17px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .rangeFoot button {
+        flex-shrink: 0;
+        min-width: 126px;
+        min-height: 44px;
+      }
+      .rangeFoot p {
+        font-size: 13px;
+        color: #c9d0d1;
+      }
+      .rangeFoot p.error {
+        color: var(--err);
+      }
+      #measureRow {
+        padding: 12px 17px;
+        border-top: 1px solid var(--line);
+      }
+      #measureRow select {
+        width: auto;
+      }
+      #after {
+        margin: 0 17px 14px;
+      }
+      .summary {
+        display: grid;
+        grid-template-columns: auto auto minmax(150px, 1fr);
+        gap: 28px;
+        align-items: center;
+        padding: 17px 20px 12px;
+      }
+      .stat strong {
+        font:
+          700 32px/1.25 ui-monospace,
+          monospace;
+        display: block;
+      }
+      .stat small {
+        display: block;
+      }
+      .ruler {
+        position: relative;
+        margin: 9px 0 6px;
+        height: 12px;
+        background: repeating-linear-gradient(90deg, #829094 0 1px, transparent 1px 5%);
+        border-bottom: 1px solid #869094;
+      }
+      .ruler i {
+        display: block;
+        position: absolute;
+        bottom: -1px;
+        height: 4px;
+        background: var(--yellow);
+        width: 50%;
+      }
+      .ruler i:after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 2px;
+        height: 15px;
+        background: inherit;
+      }
+      .meter small {
+        font-size: 12px;
+      }
+      .summaryNote {
+        padding: 0 20px 15px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      th,
+      td {
+        border-top: 1px solid #303638;
+        padding: 9px 20px;
+      }
+      th {
+        font-size: 12px;
+        font-weight: 500;
+        background: #141719;
+        color: var(--muted);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td:nth-child(2) {
+        color: #b8c3c5;
+      }
+      td:last-child {
+        font:
+          700 16px ui-monospace,
+          monospace;
+        color: var(--yellow);
+      }
+      td small {
+        margin-left: 7px;
+      }
+      tr:hover {
+        background: #23282a;
+      }
+      .bottom {
+        padding: 15px 20px;
+        border-top: 1px solid var(--line);
+      }
+      .bottom summary {
+        font-size: 13px;
+        color: #cad1d3;
+      }
+      .bottom p {
+        margin-bottom: 6px;
+      }
+      #toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #e6ebe9;
+        color: #16221e;
+        border-radius: 6px;
+        padding: 10px 18px;
+        z-index: 20;
+        box-shadow: 0 5px 30px #0009;
+        width: max-content;
+        max-width: 90vw;
+      }
+      dialog {
+        width: min(520px, 95%);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        color: var(--text);
+        padding: 20px;
+      }
+      dialog::backdrop {
+        background: #000a;
+      }
+      textarea {
+        margin: 12px 0;
+        resize: vertical;
+        font-size: 13px;
+      }
+      #refText {
+        margin-top: 11px;
+      }
+      .end {
+        justify-content: flex-end;
+      }
+      .pad .actions {
+        margin-top: 12px;
+      }
+      .wrap {
+        flex-wrap: wrap;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .running .stage {
+        outline: 2px solid var(--yellow);
+        outline-offset: -2px;
+      }
+      .running canvas {
+        cursor: none;
+      }
+      #manualWrap {
+        margin-top: 10px;
+      }
+      .nowrap {
+        white-space: nowrap;
+      }
+      @media (max-width: 1000px) {
+        .shell {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .layout {
+          grid-template-columns: 275px minmax(0, 1fr);
+          gap: 14px;
+        }
+        .summary {
+          gap: 14px;
+        }
+        .pad {
+          padding: 15px;
+        }
+        .rangeHead {
+          gap: 8px;
+        }
+        .rangeHead h2 {
+          width: 100%;
+        }
+        .switch button {
+          padding: 5px 7px;
+        }
+        .stat strong {
+          font-size: 26px;
+        }
+      }
+      @media (max-width: 790px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding-top: 13px;
+        }
+        .shell {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        header .shell {
+          flex-wrap: wrap;
+          padding-top: 12px;
+          padding-bottom: 12px;
+          gap: 10px;
+        }
+        header .actions {
+          margin-left: auto;
+        }
+        .stack {
+          gap: 12px;
+        }
+        aside.stack {
+          display: contents;
+        }
+        .range {
+          order: -2;
+        }
+        .mainStack {
+          display: contents;
+        }
+        .result {
+          order: 1;
+        }
+        .storage {
+          order: 2;
+        }
+        .rangeHead h2 {
+          width: auto;
+        }
+        .rangeHead {
+          padding: 10px 12px;
+        }
+        .rangeFoot {
+          padding: 12px;
+          gap: 10px;
+        }
+        .rangeFoot button {
+          min-width: 100px;
+        }
+        .stage canvas {
+          height: 260px;
+        }
+        input[type="number"],
+        select {
+          font-size: 16px;
+        }
+        input[type="range"] {
+          height: 34px;
+        }
+        button,
+        .switch button {
+          min-height: 42px;
+        }
+        th,
+        td {
+          padding: 10px 12px;
+        }
+        .rangeHead .switch button {
+          min-height: 36px;
+        }
+        .hud {
+          padding: 28px 12px 10px;
+        }
+        .hud b {
+          font-size: 18px;
+        }
+        .hud small {
+          font-size: 12px;
+        }
+        .brand svg {
+          width: 30px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        .rangeHead .switch.mode {
+          order: 2;
+          width: 100%;
+        }
+        .summary {
+          grid-template-columns: 1fr 1fr;
+          padding: 15px;
+        }
+        .meter {
+          grid-column: 1/-1;
+        }
+        .summaryNote {
+          padding: 0 15px 14px;
+        }
+        td small {
+          display: block;
+          margin: 0;
+        }
+        #refText {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 480px) {
+        header .actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+        header .actions button {
+          padding: 6px 10px;
+        }
+        .rangeFoot {
+          align-items: flex-start;
+        }
+        .rangeFoot p {
+          font-size: 12px;
+        }
+        .rangeHead .switch button {
+          font-size: 13px;
+        }
+        .stage canvas {
+          height: 225px;
+        }
+        .rangeHead h2 {
+          font-size: 15px;
+        }
+        th,
+        td {
+          padding: 9px 10px;
+        }
+        .bottom {
+          padding: 12px;
+        }
+        .pad {
+          padding: 14px;
+        }
+        .hud b {
+          font-size: 16px;
+        }
+        .rangeFoot button {
+          padding: 6px 9px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      #manualWrap + .field {
+        margin-top: 15px;
+      }
+      #scoreboard {
+        margin: 0 17px 14px;
+        padding: 12px 0 2px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+      #scoreboard b {
+        display: block;
+        color: var(--text);
+        font-weight: 600;
+        margin-top: 3px;
+      }
+      #scoreboard .pair > div + div {
+        border-left: 1px solid var(--line);
+        padding-left: 14px;
+      }
+      #scoreboard small {
+        color: var(--muted);
+      }
+      .running #scoreboard {
+        display: none;
+      }
+      .running #after {
+        display: none;
+      }
+      body:has(.running) {
+        overscroll-behavior: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell between">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6">
+            <circle cx="20" cy="20" r="14" />
+            <path d="M20 0v12m0 16v12M0 20h12m16 0h12" />
+            <circle cx="20" cy="20" r="2" fill="currentColor" />
+          </svg>
+          <h1><b>PUBG</b>灵敏度调校台</h1>
+        </div>
+        <div class="actions">
+          <button id="reset" class="flat">恢复默认</button><button id="save">保存方案</button
+          ><button id="copy" class="primary">复制设置</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell layout">
+      <aside class="stack">
+        <section class="panel pad">
+          <div class="between rule">
+            <h2>设备与手感</h2>
+            <span class="muted">常规视角</span>
+          </div>
+          <div id="inputs">
+            <div class="field">
+              <div class="between">
+                <label for="dpi">鼠标 DPI</label
+                ><input class="compact" type="number" id="dpi" min="100" max="32000" value="800" required />
+              </div>
+              <input
+                aria-label="快速调节 DPI"
+                type="range"
+                id="dpiR"
+                min="100"
+                max="6400"
+                step="50"
+                value="800"
+              />
+            </div>
+            <div class="field">
+              <div class="between">
+                <label for="pad">可滑动距离 <small>cm</small></label
+                ><input
+                  id="pad"
+                  class="compact"
+                  type="number"
+                  value="35"
+                  min="5"
+                  max="150"
+                  step="0.5"
+                  required
+                />
+              </div>
+              <input
+                id="padR"
+                aria-label="快速调节可滑动距离"
+                type="range"
+                min="5"
+                max="150"
+                step="0.5"
+                value="35"
+              />
+            </div>
+            <div class="pair">
+              <div>
+                <label for="fov">游戏 FOV</label
+                ><input id="fov" type="number" min="70" max="103" value="90" required />
+              </div>
+              <div>
+                <label for="turn">一划至少转</label
+                ><select id="turn">
+                  <option>180°</option>
+                  <option>270°</option>
+                  <option>360°</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <span class="block">发力方式</span>
+              <div id="grip" class="switch" role="group" aria-label="发力方式">
+                <button data-v="-6">手腕</button><button data-v="0" aria-pressed="true">混合</button
+                ><button data-v="6">手臂</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="block">主要交战距离</span>
+              <div id="style" class="switch" role="group" aria-label="主要交战距离">
+                <button data-v="28">近战</button><button data-v="36" aria-pressed="true">均衡</button
+                ><button data-v="45">远程</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="block" for="plan">调校方式</label
+              ><select id="plan">
+                <option value="auto">按习惯推荐</option>
+                <option value="same">更换 DPI，保持当前手感</option>
+                <option value="custom">指定转一圈的距离</option>
+              </select>
+            </div>
+            <div id="manualWrap" hidden>
+              <label class="block" for="manual">目标距离（cm/360°）</label
+              ><input type="number" id="manual" min="1" max="500" step="any" value="36" required />
+            </div>
+            <div class="field">
+              <div class="between">
+                <label for="fine">转动速度微调</label><output for="fine" class="accent" id="fineV">0%</output>
+              </div>
+              <input type="range" id="fine" min="-30" max="30" value="0" step="1" />
+              <div class="between"><small>容易拉过头，调慢</small><small>跟不上，调快</small></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel pad">
+          <h2 class="rule">当前游戏设置</h2>
+          <div class="pair">
+            <div>
+              <label for="oldDpi">原 DPI</label
+              ><input type="number" id="oldDpi" min="100" max="32000" value="800" required />
+            </div>
+            <div>
+              <label for="oldSens">常规灵敏度</label
+              ><input type="number" id="oldSens" min="0" max="100" step="any" value="41" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="real" class="block">游戏实测 cm/360°（可选）</label
+            ><input type="number" id="real" min="1" max="1000" step="any" placeholder="例如 38.5" />
+            <p class="help">
+              在游戏里水平转一圈，量出鼠标移动距离。填入后按这组原 DPI、灵敏度和 FOV 修正常规换算。
+            </p>
+          </div>
+          <p id="refText" class="good"></p>
+        </section>
+        <section class="panel pad storage">
+          <h2>本机方案</h2>
+          <p class="help" id="storageTip">保存在当前浏览器中。恢复默认不会删除方案。</p>
+          <div class="actions">
+            <select id="slots" aria-label="已保存的方案"></select
+            ><button id="load">载入方案</button><button id="remove" class="flat">删除</button>
+          </div>
+        </section>
+      </aside>
+      <div class="stack mainStack">
+        <section class="panel range" id="range">
+          <div class="between rangeHead">
+            <h2>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1" /></svg
+              >鼠标实测
+            </h2>
+            <div class="switch mode" id="mode" role="group" aria-label="实测模式">
+              <button data-v="turn" aria-pressed="true">转身测试</button
+              ><button data-v="shot">甩枪打靶</button><button data-v="cal">校准鼠标</button>
+            </div>
+            <div class="switch" id="compare" role="group" aria-label="模拟方案">
+              <button data-v="new" aria-pressed="true">推荐值</button><button data-v="old">当前值</button>
+            </div>
+          </div>
+          <div id="measureRow" class="between wrap" hidden>
+            <label for="distance">用尺子标出一段水平距离</label
+            ><select id="distance">
+              <option value="5">5 cm</option>
+              <option value="10" selected>10 cm</option>
+              <option value="15">15 cm</option>
+              <option value="20">20 cm</option>
+            </select>
+          </div>
+          <div class="stage">
+            <canvas id="scene" tabindex="0" aria-label="模拟训练场，使用下方按钮开始，Esc 退出"
+              >请使用支持 Canvas 的浏览器</canvas
+            >
+            <div class="hud">
+              <div><small id="hudL">水平转角</small><b id="angle">0.0°</b></div>
+              <div><small id="hudR">预计转身距离</small><b id="travel">—</b></div>
+            </div>
+          </div>
+          <div class="rangeFoot">
+            <button class="primary" id="start">开始测试</button>
+            <p id="instruction" role="status"></p>
+          </div>
+          <div id="after" class="actions" hidden>
+            <button class="smallBtn" id="slow">调慢 5%</button
+            ><button class="smallBtn" id="fast">调快 5%</button
+            ><button class="smallBtn" id="again">再测一次</button>
+          </div>
+          <div id="scoreboard" hidden>
+            <div class="pair">
+              <div><small>推荐值 · 最近 10 发</small><b id="newScore">待测试</b></div>
+              <div><small>当前值 · 最近 10 发</small><b id="oldScore">待测试</b></div>
+            </div>
+          </div>
+          <div class="bottom">
+            <details id="guide">
+              <summary id="calState">鼠标未校准 · 测试说明</summary>
+              <p class="help">
+                需要桌面鼠标和键盘。点击开始后，允许浏览器隐藏并锁定指针。转身时水平移动鼠标，空格归零，Esc
+                结束；打靶时把准星移到圆靶上，左键射击。
+              </p>
+              <p class="help">
+                先用尺子标出 10
+                cm，在「校准鼠标」中按两次空格记录起点和终点。尽量直线匀速移动，不要抬鼠。浏览器无法自动知道鼠标在桌面上移动了多少厘米。
+              </p>
+              <p class="help">
+                优先使用原始输入；若浏览器只支持普通锁定，系统加速可能影响结果。切换鼠标、系统速度或缩放后请重校。两套模拟都使用当前硬件
+                DPI，不必来回切换鼠标档位。这里模拟常规转向，不模拟后坐力或游戏延迟。
+              </p>
+              <button id="clearCal" class="smallBtn">清除鼠标校准</button>
+            </details>
+          </div>
+        </section>
+        <section class="panel result" id="result">
+          <div class="summary">
+            <div class="stat"><small>常规灵敏度</small><strong class="accent" id="general">—</strong></div>
+            <div class="stat"><small>转一圈 · cm</small><strong id="cm">—</strong></div>
+            <div class="meter">
+              <div class="between"><span id="half">转身 180°</span><small id="fit"></small></div>
+              <div class="ruler"><i id="bar"></i></div>
+              <div class="between"><small>0 cm</small><small id="endCm"></small></div>
+            </div>
+          </div>
+          <div class="summaryNote" id="reason" aria-live="polite"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">游戏设置</th>
+                  <th scope="col">参考 cm/360°</th>
+                  <th scope="col">建议值</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="bottom">
+            <div class="pair">
+              <div>
+                <label for="vertical">垂直灵敏度倍率</label
+                ><input id="vertical" type="number" min="0.5" max="2" step="0.01" value="1" required />
+              </div>
+              <div>
+                <label for="free">自由视角倍率（参考）</label
+                ><select id="free">
+                  <option>0.8</option>
+                  <option selected>1.0</option>
+                  <option>1.2</option>
+                </select>
+              </div>
+            </div>
+            <p class="help">逐项设置倍镜时，请关闭统一倍镜灵敏度。具体名称和可用精度以游戏版本为准。</p>
+            <details class="minor">
+              <summary>计算依据与限制</summary>
+              <p class="help">
+                沿用原版估算式：每计数角度 ≈ 0.00005555 × FOV × 10^(灵敏度 / 50)。转一圈距离 = 914.4
+                ÷（每计数角度 × DPI）。如有游戏实测，按实测与估算的比例校正常规距离。更换 FOV 后应重新测量。
+              </p>
+              <p class="help">
+                近战、均衡、远程分别以 28、36、45 cm 为起点；手腕减 6 cm，手臂加 6
+                cm。自动模式优先满足一划转角。其他模式只提示空间不足，不强制改变手感。
+              </p>
+              <p class="help">
+                肩射、开镜及各倍镜采用经验距离比例
+                1、1.3、1.1、1.25、1.45、1.75、2.1、2.6。表中距离仅为换算参考，不是各镜实际视野下的保证值。超出
+                0–100 时显示边界和对应估算距离。请在游戏训练场复核。
+              </p>
+            </details>
+            <div class="actions minor end">
+              <button id="txt">导出 TXT</button><button id="copy2" class="primary">复制设置</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="fallback">
+      <h2>手动复制设置</h2>
+      <p class="help">浏览器不允许直接复制。请选中下方文字，按 Ctrl+C 或长按复制。</p>
+      <textarea rows="14" readonly id="output" aria-label="设置文本"></textarea>
+      <form method="dialog" class="actions end"><button>关闭</button></form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        num = (id) => Number($(id).value),
+        clamp = (n, l, h) => Math.min(h, Math.max(l, n)),
+        fmt = (n) => n.toFixed(1),
+        sign = (n) => (n > 0 ? "+" : "") + n;
+      const keys = [
+        "dpi",
+        "pad",
+        "turn",
+        "fov",
+        "plan",
+        "manual",
+        "fine",
+        "oldDpi",
+        "oldSens",
+        "real",
+        "vertical",
+        "free",
+      ];
+      const groups = ["grip", "style", "mode", "compare"];
+      function pick(id) {
+        return $(id).querySelector("[aria-pressed=true]").dataset.v;
+      }
+      function setPick(id, v) {
+        for (const b of $(id).children) b.setAttribute("aria-pressed", String(b.dataset.v === String(v)));
+      }
+      groups.forEach((id) => setPick(id, pick(id)));
+      const capture = () =>
+        Object.fromEntries([
+          ...keys.map((k) => [k, $(k).value]),
+          ...["grip", "style"].map((k) => [k, pick(k)]),
+        ]);
+      const defaults = capture();
+      let result = null,
+        toastTimer,
+        cal = null,
+        lastKey = "",
+        lastRef = "";
+      function notify(s) {
+        $("toast").textContent = s;
+        $("toast").hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => ($("toast").hidden = true), 3200);
+      }
+      const fields = [
+        ["常规灵敏度", 1, "转身"],
+        ["瞄准灵敏度", 1, "肩射"],
+        ["开镜模式灵敏度", 1.3, "机瞄 / 红点"],
+        ...[2, 3, 4, 6, 8, 15].map((v, i) => [v + " 倍镜", [1.1, 1.25, 1.45, 1.75, 2.1, 2.6][i], ""]),
+      ];
+      function calculate() {
+        const dpi = num("dpi"),
+          fov = num("fov"),
+          pad = num("pad"),
+          angle = parseInt($("turn").value),
+          plan = $("plan").value;
+        const c = 914.4 / (0.00005555 * fov),
+          base = c / (num("oldDpi") * 10 ** (num("oldSens") / 50)),
+          old = num("real") || base,
+          k = (c * old) / base;
+        const initial =
+          plan === "same" ? old : plan === "custom" ? num("manual") : +pick("style") + +pick("grip");
+        const requested = initial / (1 + num("fine") / 100),
+          max = (pad * 360) / angle,
+          target = plan === "auto" ? Math.min(max, requested) : requested;
+        const rows = fields.map(([name, f, hint]) => {
+          const raw = 50 * Math.log10(k / (dpi * target * f)),
+            value = +fmt(clamp(raw, 0, 100));
+          return {
+            name,
+            hint,
+            value,
+            cm: k / (dpi * 10 ** (value / 50)),
+            limit: raw < 0 ? "下限" : raw > 100 ? "上限" : "",
+          };
+        });
+        const cm = rows[0].cm,
+          limited = rows.some((r) => r.limit),
+          delta = (old / cm - 1) * 100;
+        const note = [
+          target < requested ? `按 ${pad} cm 行程，将目标从 ${fmt(requested)} 调为 ${fmt(target)} cm。` : "",
+          `比当前${Math.abs(delta) < 0.05 ? "速度相同" : (delta > 0 ? "快 " : "慢 ") + fmt(Math.abs(delta)) + "%"}。`,
+          cm > max + 0.05 ? `一划转 ${angle}° 需要 ${fmt((cm * angle) / 360)} cm，超出可用距离。` : "",
+          limited ? "部分设置已达边界，请调整 DPI 或缩短目标距离后复核。" : "",
+        ].join("");
+        const text = [
+          `PUBG 灵敏度参考 | ${dpi} DPI · FOV ${fov}`,
+          `常规转身 ${fmt(cm)} cm/360°`,
+          ...rows.map((r) => `${r.name}：${fmt(r.value)}${r.limit ? "（已达" + r.limit + "）" : ""}`),
+          `垂直灵敏度倍率：${$("vertical").value}`,
+          `自由视角倍率（参考）：${$("free").value}`,
+          "统一倍镜灵敏度：关闭（分开设置）",
+          "倍镜为经验预设，请在训练场复核。",
+        ].join("\n");
+        return { dpi, pad, old, cm, fov, rows, note, text, limited, angle };
+      }
+      function render() {
+        const custom = $("plan").value === "custom",
+          auto = $("plan").value === "auto";
+        $("manualWrap").hidden = !custom;
+        $("manual").disabled = !custom;
+        for (const id of ["style", "grip"]) for (const b of $(id).children) b.disabled = !auto;
+        $("fineV").textContent = sign(num("fine")) + "%";
+        for (const k of ["dpi", "pad"]) $(k + "R").value = $(k).value;
+        if (lastKey !== $("dpi").value) {
+          cal = null;
+          lastKey = $("dpi").value;
+        }
+        const ref = ["oldDpi", "oldSens", "fov"].map((id) => $(id).value).join("/");
+        if (lastRef && lastRef !== ref && $("real").value) {
+          $("real").value = "";
+          notify("原设置已变，请重新填写游戏实测距离");
+        }
+        lastRef = ref;
+        const bad = keys.find((id) => !$(id).disabled && !$(id).validity.valid);
+        result = bad ? null : calculate();
+        for (const id of ["copy", "copy2", "txt", "save", "start"]) $(id).disabled = !!bad;
+        $("rows").replaceChildren();
+        $("reason").className = "summaryNote";
+        if (bad) {
+          const el = $(bad);
+          $("reason").textContent =
+            `${el.labels[0].textContent}：请填写 ${el.min} 到 ${el.max} 之间的有效数值。`;
+          $("reason").classList.add("error");
+          for (const id of ["general", "cm", "half", "fit", "endCm", "refText"]) $(id).textContent = "—";
+          $("bar").style.width = "0";
+        } else {
+          const { cm, old, pad, rows, note, limited } = result;
+          $("refText").textContent = `当前${num("real") ? "实测" : "估算"}：${fmt(old)} cm/360°`;
+          $("general").textContent = fmt(rows[0].value);
+          $("cm").textContent = fmt(cm);
+          $("half").textContent = `转 180° 需 ${fmt(cm / 2)} cm`;
+          $("endCm").textContent = pad + " cm";
+          $("bar").style.width = Math.min(100, (cm / 2 / pad) * 100) + "%";
+          $("fit").textContent = cm / 2 > pad + 0.025 ? "行程不足" : "行程足够";
+          $("fit").className = cm / 2 > pad + 0.025 ? "error" : "good";
+          $("reason").textContent = note;
+          if (limited || (cm * result.angle) / 360 > pad + 0.05) $("reason").classList.add("error");
+          for (const r of rows) {
+            const tr = $("rows").insertRow(),
+              a = tr.insertCell();
+            a.textContent = r.name;
+            if (r.hint) {
+              const s = document.createElement("small");
+              s.textContent = r.hint;
+              a.append(s);
+            }
+            tr.insertCell().textContent = fmt(r.cm);
+            const v = tr.insertCell();
+            v.textContent = fmt(r.value);
+            if (r.limit) {
+              const tag = document.createElement("small");
+              tag.className = "error";
+              tag.textContent = r.limit;
+              v.prepend(tag, " ");
+            }
+          }
+        }
+        resetPreview();
+      }
+      function restore(state) {
+        lastRef = "";
+        for (const k of keys) $(k).value = state[k] ?? defaults[k];
+        for (const k of ["grip", "style"]) setPick(k, state[k] ?? defaults[k]);
+        render();
+      }
+      keys.forEach((k) =>
+        $(k).addEventListener("input", () => {
+          if (k === "plan") $("fine").value = 0;
+          render();
+        }),
+      );
+      for (const k of ["dpi", "pad"])
+        $(k + "R").oninput = () => {
+          $(k).value = $(k + "R").value;
+          render();
+        };
+      for (const k of groups)
+        $(k).onclick = (e) => {
+          if (e.target.dataset.v === undefined || active || pending) return;
+          setPick(k, e.target.dataset.v);
+          render();
+        };
+      $("reset").onclick = () => {
+        scoreKey = "";
+        cal = null;
+        setPick("mode", "turn");
+        setPick("compare", "new");
+        $("distance").value = "10";
+        $("guide").open = false;
+        restore(defaults);
+        notify("已恢复默认设置");
+      };
+      $("copy2").onclick = $("copy").onclick = async () => {
+        if (!result) return;
+        const text = result.text;
+        try {
+          await navigator.clipboard.writeText(text);
+          notify("设置已复制");
+        } catch {
+          $("output").value = text;
+          $("fallback").showModal();
+          $("output").focus();
+          $("output").select();
+        }
+      };
+      $("txt").onclick = () => {
+        if (!result) return;
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(
+          new Blob(["\ufeff", result.text], { type: "text/plain;charset=utf-8" }),
+        );
+        link.download = "PUBG-灵敏度.txt";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+      };
+      const storeKey = "pubg.range.plans.v2";
+      let plans = [];
+      function slots() {
+        const sel = $("slots");
+        sel.replaceChildren();
+        plans.forEach((s, i) => sel.add(new Option(s.name, i)));
+        if (!plans.length) sel.add(new Option("还没有方案", ""));
+        sel.disabled = $("remove").disabled = $("load").disabled = !plans.length;
+      }
+      try {
+        const data = JSON.parse(localStorage.getItem(storeKey) || "[]");
+        if (Array.isArray(data)) plans = data.filter((s) => s && typeof s.name === "string" && s.state);
+      } catch {
+        $("storageTip").textContent = "无法读取本机方案，请用 TXT 导出。";
+      }
+      slots();
+      function persist(next) {
+        try {
+          localStorage.setItem(storeKey, JSON.stringify(next));
+          plans = next;
+          slots();
+          return true;
+        } catch {
+          notify("浏览器无法保存，请导出 TXT");
+          return false;
+        }
+      }
+      $("save").onclick = () => {
+        if (!result) return;
+        const name = prompt(
+          "方案名称",
+          `${result.dpi} DPI · ${fmt(result.cm)} cm · ${plans.length + 1}`,
+        )?.trim();
+        if (!name) return;
+        if (plans.some((p) => p.name === name) && !confirm("覆盖同名方案？")) return;
+        if (persist([{ name, state: capture() }, ...plans.filter((p) => p.name !== name)]))
+          notify("方案已保存");
+      };
+      $("load").onclick = () => {
+        restore(plans[num("slots")].state);
+        notify("已载入方案");
+      };
+      $("remove").onclick = () => {
+        if (confirm("删除选中的本机方案？") && persist(plans.filter((_, i) => i !== num("slots"))))
+          notify("方案已删除");
+      };
+      // 用一张无缝环景绘制训练场，移动时只重画当前视野。坐标单位为度。
+      const canvas = $("scene"),
+        ctx = canvas.getContext("2d"),
+        world = document.createElement("canvas");
+      const W = 5760,
+        H = 1600,
+        mid = H / 2,
+        unit = W / 360;
+      world.width = W;
+      world.height = H;
+      function landscape() {
+        const g = world.getContext("2d");
+        let seed = 401;
+        function rng() {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        }
+        function rect(x, y, w, h, c) {
+          g.fillStyle = c;
+          g.fillRect(x, y, w, h);
+        }
+        function poly(c, ...p) {
+          g.fillStyle = c;
+          g.beginPath();
+          for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]);
+          g.closePath();
+          g.fill();
+        }
+        function gradient(y, h, ...cs) {
+          let a = g.createLinearGradient(0, y, 0, y + h);
+          cs.forEach((c, i) => a.addColorStop(i / (cs.length - 1), c));
+          rect(0, y, W, h, a);
+        }
+        gradient(0, mid, "#233f56", "#78a2b6", "#dae0d9", "#f0dfc0");
+        for (let i = 0; i < 120; i++) {
+          let x = rng() * W,
+            y = mid - 180 - rng() * 360;
+          for (let j = 0; j < 9; j++) {
+            g.fillStyle = "#fff7e818";
+            g.beginPath();
+            g.ellipse(x + rng() * 260, y + rng() * 32, rng() * 180, 5 + rng() * 16, 0, 0, 7);
+            g.fill();
+          }
+        }
+        for (let layer = 0; layer < 3; layer++) {
+          const pts = [];
+          for (let i = 0; i < 96; i++) pts.push(rng() * 165 + 60 * Math.sin(i * 0.67));
+          for (let x = 0; x < W; x += 3) {
+            let i = x / 60,
+              j = Math.floor(i),
+              s = i - j;
+            const y =
+              mid -
+              185 +
+              layer * 62 -
+              (pts[j] * (1 - s) + pts[(j + 1) % 96] * s) * (0.95 - layer * 0.25) -
+              rng() * 7;
+            rect(x, y, 3, mid - y + 3, ["#95a6a5", "#718889", "#546e6e"][layer]);
+            if (layer === 2 && rng() > 0.35) {
+              const h = 12 + rng() * 65;
+              poly("#485f5c", x - 11, y + 15, x, y - h, x + 12, y + 15);
+            }
+          }
+        }
+        for (let x = 0; x < W; x += 7) {
+          let high = 60 + rng() * 140 + 42 * Math.sin(x / 72),
+            c = rng() > 0.5 ? "#334b45" : "#38524c";
+          rect(x, mid - high, 4, high, c);
+          for (let i = 1; i <= 5; i++) {
+            const t = mid - high + (i * high) / 7;
+            poly(c, x - 6 - 4 * i, t + 28, x, t - 35, x + 6 + 4 * i, t + 28);
+          }
+        }
+        gradient(mid, 800, "#968e77", "#736f64", "#4b5050", "#282e32");
+        for (let i = 0; i < 54000; i++) {
+          let t = rng();
+          rect(
+            rng() * W,
+            mid + t * 790,
+            2 + 20 * rng() * t,
+            1 + t * 2,
+            rng() > 0.5 ? "#e0ddbe26" : "#11161c23",
+          );
+        }
+        for (let x = 0; x < W; x += 120) {
+          rect(x, mid - 48, 119, 73, "#4e5551");
+          rect(x, mid - 45, 116, 62, "#76786b");
+          rect(x, mid - 46, 116, 3, "#a09e8d");
+          rect(x, mid - 40, 116, 10, "#545c53");
+          rect(x, mid - 6, 116, 20, "#656859");
+          rect(x, mid - 86, 3, 42, "#2a3739");
+        }
+        for (let j = 0; j < 3; j++) rect(0, mid - 84 + 12 * j, W, 1, "#384d4d");
+        for (let i = 0; i < 4; i++) {
+          let center = 720 + i * 1440;
+          for (let dir of [-1, 1]) {
+            const x = center + dir * 470;
+            g.save();
+            g.translate(x, mid);
+            g.scale(dir, 1);
+            rect(-108, -110, 241, 143, "#313c3e");
+            rect(-107, -103, 227, 136, i % 2 ? "#655346" : "#49585b");
+            for (let v = -102; v < 118; v += 10) {
+              rect(v, -100, 4, 132, "#0f222333");
+              rect(v + 4, -97, 2, 130, "#f5e9c322");
+            }
+            rect(-115, -116, 253, 10, "#222d2e");
+            rect(-110, -116, 246, 3, "#9ea499");
+            rect(-97, -85, 74, 115, "#253134");
+            for (let v = 0; v < 4; v++) rect(-90 + v * 16, -79, 13, 103, "#363f3f");
+            rect(-14, -79, 4, 96, "#9d9b89");
+            rect(6, -62, 70, 35, "#202e2f");
+            rect(38, -62, 4, 35, "#4d5a58");
+            rect(-180, -239, 5, 259, "#384143");
+            rect(-202, -239, 50, 21, "#253239");
+            for (let v = 0; v < 3; v++) rect(-199 + v * 15, -236, 12, 14, "#f5e9c7");
+            poly("#393c37", -285, 63, -270, 15, -155, 15, -138, 63);
+            poly("#8d8976", -285, 53, -270, 11, -155, 11, -140, 53);
+            for (let v = 0; v < 4; v++)
+              poly("#444741", -273 + 30 * v, 51, -258 + 30 * v, 14, -245 + 30 * v, 14, -260 + 30 * v, 51);
+            g.restore();
+            g.font = "900 44px sans-serif";
+            g.textAlign = "center";
+            g.fillStyle = "#d5d0b6";
+            g.fillText(
+              String(((i * 2 + (dir === 1 ? 1 : 8)) % 8) + 1).padStart(2, "0"),
+              x + dir * 41,
+              mid + 15,
+            );
+            poly(
+              "#d3bd8166",
+              center + dir * 120,
+              mid + 40,
+              center + dir * 128,
+              mid + 40,
+              center + dir * 670,
+              mid + 435,
+              center + dir * 640,
+              mid + 435,
+            );
+            for (let j = 0; j < 7; j++) {
+              let a = j * j * 8 + 65;
+              rect(center + dir * (a * 1.32 + 56) - 18, mid + a, 37, 3 + j, "#e3d3a686");
+            }
+          }
+        }
+        for (let x = 0; x < W; x += 120) {
+          let y = mid + 29 + rng() * 10;
+          for (let i = 0; i < 10; i++) rect(x + rng() * 100, y, 5 + rng() * 25, 1, "#353d3944");
+        }
+      }
+      landscape();
+      let active = false,
+        pending = false,
+        raw = false,
+        mode = "turn",
+        yaw = 0,
+        pitch = 0,
+        counts = 0,
+        verticalCounts = 0,
+        units = 1,
+        workingCm = 36,
+        measuring = false,
+        shots = 0,
+        hits = 0,
+        targetX = 0,
+        targetY = 0,
+        started = 0,
+        flash = 0,
+        flashGood = false,
+        raf = 0;
+      const norm = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
+      const modeName = () => (pick("compare") === "new" ? "推荐" : "当前");
+      function scheduleDraw() {
+        if (!raf)
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            draw();
+          });
+      }
+      function geometry() {
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight,
+          scale = w / (result?.fov || 90);
+        return { w, h, scale, r: Math.max(12, scale * 2.5) };
+      }
+      function point(x, y) {
+        const { w, h, scale } = geometry();
+        return [w / 2 + norm(x - yaw) * scale, h / 2 + (pitch - y) * scale];
+      }
+      function draw() {
+        const { w, h, scale, r } = geometry(),
+          d = Math.min(devicePixelRatio || 1, 2);
+        if (!w || !h) return;
+        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+          canvas.width = Math.round(w * d);
+          canvas.height = Math.round(h * d);
+        }
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        const x0 = w / 2 - norm(yaw) * scale,
+          y0 = h / 2 + pitch * scale;
+        ctx.fillStyle = "#647c87";
+        ctx.fillRect(0, 0, w, h / 2);
+        ctx.fillStyle = "#434745";
+        ctx.fillRect(0, h / 2, w, h / 2);
+        const left = ((45 + norm(yaw) - w / 2 / scale) * unit + W) % W,
+          top = mid - (y0 * unit) / scale,
+          srcWidth = (w * unit) / scale,
+          srcHeight = (h * unit) / scale;
+        const first = Math.min(W - left, srcWidth),
+          split = Math.round((first / srcWidth) * w * d) / d;
+        ctx.drawImage(world, left, top, first, srcHeight, 0, 0, split, h);
+        if (first < srcWidth)
+          ctx.drawImage(world, 0, top, srcWidth - first, srcHeight, split, 0, w - split, h);
+        function circle(x, y, r, c) {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 7);
+          ctx.fill();
+        }
+        function board(x, y, rad, hot) {
+          ctx.save();
+          ctx.translate(x, y);
+          const s = rad;
+          ctx.fillStyle = "#232b2c";
+          ctx.fillRect(-s * 0.09, s * 0.75, s * 0.18, s * 1.72);
+          ctx.fillRect(-s * 0.7, s * 2.32, s * 1.4, s * 0.15);
+          ctx.fillStyle = "#d1b888";
+          ctx.fillRect(-s * 0.07, s, s * 0.08, s * 1.3);
+          circle(0, 0, s * 1.09, "#293032");
+          circle(0, 0, s, "#f6efd8");
+          circle(0, 0, s * 0.78, hot ? "#cf3926" : "#344448");
+          circle(0, 0, s * 0.53, "#faf3de");
+          circle(0, 0, s * 0.31, hot ? "#be2819" : "#344448");
+          ctx.restore();
+        }
+        if (mode !== "shot")
+          for (let i = 0; i < 360; i += 30) {
+            const [x, y] = point(i, 0);
+            if (x > -60 && x < w + 60) board(x, y, r * (i % 90 === 0 ? 1.42 : 1.08), i % 90 === 0);
+          }
+        if (mode === "shot") {
+          const [x, y] = point(targetX, targetY);
+          board(x, y, r, true);
+          if (x < r || x > w - r || y < 44 || y > h - 58) {
+            ctx.save();
+            ctx.translate(clamp(x, 18, w - 18), clamp(y, 57, h - 68));
+            ctx.rotate(Math.atan2(y - h / 2, x - w / 2));
+            ctx.fillStyle = "#ffce51";
+            ctx.strokeStyle = "#47351b";
+            ctx.beginPath();
+            ctx.moveTo(10, 0);
+            ctx.lineTo(-7, -8);
+            ctx.lineTo(-7, 8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        const shade = ctx.createLinearGradient(0, 0, 0, 65);
+        shade.addColorStop(0, "#061219cf");
+        shade.addColorStop(1, "#0b171e00");
+        ctx.fillStyle = shade;
+        ctx.fillRect(0, 0, w, 65);
+        ctx.textAlign = "center";
+        ctx.shadowBlur = 3;
+        ctx.shadowColor = "#111";
+        for (let i = Math.floor(yaw - 60); i <= yaw + 60; i++) {
+          if (i % 5) continue;
+          let x = w / 2 + (i - yaw) * scale,
+            a = ((i % 360) + 360) % 360;
+          ctx.fillStyle = a % 90 === 0 ? "#ffce64" : "#f4f4eb";
+          ctx.fillRect(x, 5, 1, a % 15 === 0 ? 11 : 6);
+          if (a % 15 === 0) {
+            ctx.font = "bold 12px monospace";
+            ctx.fillText(a % 90 === 0 ? ["N", "E", "S", "W"][a / 90] : a, x, 30);
+          }
+        }
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffc14b";
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 4, 37);
+        ctx.lineTo(w / 2 + 4, 37);
+        ctx.lineTo(w / 2, 44);
+        ctx.fill();
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        for (let j = 0; j < 4; j++) {
+          ctx.fillStyle = "#10171c";
+          ctx.fillRect(4, -1.8, 11, 3.6);
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(5, -0.8, 9, 1.6);
+          ctx.rotate(Math.PI / 2);
+        }
+        circle(0, 0, 1.5, "#fff");
+        if (performance.now() < flash) {
+          ctx.strokeStyle = flashGood ? "#b7ffe1" : "#ff946c";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 19, 0, 7);
+          ctx.stroke();
+          scheduleDraw();
+        }
+        ctx.restore();
+        if (mode === "cal") {
+          ctx.fillStyle = "#0c171adc";
+          ctx.fillRect(0, h / 2 - 33, w, 66);
+          ctx.fillStyle = "#fff";
+          ctx.font = "600 15px system-ui";
+          ctx.fillText(
+            measuring
+              ? "移到终点，按空格完成"
+              : active
+                ? "鼠标放在起点，按空格开始"
+                : `准备一把尺子，标出 ${num("distance")} cm`,
+            w / 2,
+            h / 2 - 5,
+          );
+          ctx.fillStyle = "#ffcd60";
+          ctx.font = "13px monospace";
+          ctx.fillText("|——————— " + num("distance") + " cm ———————|", w / 2, h / 2 + 18);
+        }
+      }
+      new ResizeObserver(scheduleDraw).observe(canvas);
+      function message(text, error = false) {
+        $("instruction").textContent = text;
+        $("instruction").className = error ? "error" : "";
+      }
+      function hud() {
+        const isCal = mode === "cal",
+          isShot = mode === "shot";
+        $("hudL").textContent = isCal ? "水平输入量" : isShot ? "命中 / 射击" : "水平转角";
+        $("angle").textContent = isCal
+          ? Math.abs(counts) + ""
+          : isShot
+            ? `${hits} / ${shots}`
+            : fmt(yaw) + "°";
+        $("hudR").textContent = isCal
+          ? "标记距离"
+          : isShot
+            ? "命中率"
+            : active || counts
+              ? `水平净位移 · ${cal && cal.raw === raw ? "已校准" : "估算"}`
+              : `${modeName()} · 转一圈`;
+        $("travel").textContent = isCal
+          ? num("distance") + " cm"
+          : isShot
+            ? shots
+              ? Math.round((100 * hits) / shots) + "%"
+              : "—"
+            : !result
+              ? "—"
+              : active || counts
+                ? fmt(Math.abs(counts) / units) + " cm"
+                : fmt(workingCm) + " cm";
+      }
+      function zero() {
+        yaw = pitch = counts = verticalCounts = 0;
+        measuring = false;
+        shots = hits = 0;
+        flash = 0;
+        targetX = 14;
+        targetY = 0;
+        hud();
+        scheduleDraw();
+      }
+      function calLabel() {
+        $("calState").textContent = cal
+          ? `已校准 · ${fmt(cal.units)} 单位/cm · ${cal.raw ? "请求原始输入" : "普通输入"} · 测试说明`
+          : "鼠标未校准 · 测试说明";
+      }
+      let scoreKey = "";
+      function scores(completedTime) {
+        const key = JSON.stringify([result?.dpi, result?.old, result?.cm, result?.fov, num("vertical"), cal]);
+        if (key !== scoreKey) {
+          scoreKey = key;
+          $("oldScore").textContent = $("newScore").textContent = "待测试";
+        }
+        if (completedTime !== undefined)
+          $(pick("compare") + "Score").textContent = `命中 ${hits} 发 · ${fmt(completedTime)} 秒`;
+        $("scoreboard").hidden = mode !== "shot";
+      }
+      function resetPreview() {
+        if (active || pending) return;
+        mode = pick("mode");
+        scores();
+        workingCm = result ? (pick("compare") === "new" ? result.cm : result.old) : 36;
+        $("measureRow").hidden = mode !== "cal";
+        $("compare").hidden = mode === "cal";
+        $("after").hidden = true;
+        $("start").textContent = mode === "cal" ? "开始校准" : mode === "shot" ? "开始打靶" : "开始测试";
+        calLabel();
+        zero();
+        if (!result) {
+          message($("reason").textContent, true);
+          return;
+        }
+        message(
+          mode === "cal"
+            ? "点击「开始校准」，按空格记起点，水平移动标记距离，再按空格。"
+            : mode === "shot"
+              ? `模拟${modeName()}手感 · 左键射击红靶，共 10 发。Esc 提前结束。`
+              : `模拟${modeName()}手感 · 左右移动鼠标，空格归零，Esc 结束。${cal ? "" : "首次使用建议先校准鼠标。"}`,
+        );
+      }
+      $("distance").oninput = resetPreview;
+      $("clearCal").onclick = () => {
+        cal = null;
+        resetPreview();
+        notify("已清除鼠标校准");
+      };
+      function requestFailed() {
+        if (!pending) return;
+        pending = false;
+        $("start").disabled = !result;
+        message("未能锁定鼠标。请在桌面 Chrome 或 Edge 中单独打开本文件，允许鼠标锁定后再试。", true);
+      }
+      async function begin() {
+        if (!result || active || pending) return;
+        if (!canvas.requestPointerLock) {
+          message("此浏览器不支持鼠标锁定。请用电脑浏览器和鼠标打开本文件。", true);
+          return;
+        }
+        canvas.focus({ preventScroll: true });
+        canvas.scrollIntoView({ block: "center", behavior: "instant" });
+        pending = true;
+        $("start").disabled = true;
+        message("请允许浏览器锁定鼠标，按 Esc 可随时退出。");
+        raw = true;
+        try {
+          const req = canvas.requestPointerLock({ unadjustedMovement: true });
+          if (!req) raw = false;
+          await req;
+        } catch (err) {
+          if (!pending) return;
+          if (err.name !== "NotSupportedError" && err.name !== "TypeError") {
+            requestFailed();
+            return;
+          }
+          raw = false;
+          try {
+            await canvas.requestPointerLock();
+          } catch {
+            requestFailed();
+          }
+        }
+      }
+      function locked() {
+        if (!pending || !result) {
+          document.exitPointerLock();
+          return;
+        }
+        pending = false;
+        active = true;
+        zero();
+        started = performance.now();
+        $("after").hidden = true;
+        $("range").classList.add("running");
+        $("start").textContent = "Esc 结束";
+        $("start").disabled = false;
+        const calibrated = cal && cal.raw === raw;
+        units = calibrated ? cal.units : result.dpi / 2.54;
+        if (mode === "cal") message("把鼠标放在起点，按空格。按 Esc 取消。");
+        else
+          message(
+            (calibrated ? "已校准。" : "按 DPI 估算，建议先校准。") +
+              (mode === "shot" ? "左键打红靶，共 10 发。" : "左右移动鼠标，空格归零。") +
+              "按 Esc 结束。",
+          );
+        hud();
+        scheduleDraw();
+      }
+      function finish(text, error = false) {
+        if (!active) return;
+        active = false;
+        measuring = false;
+        $("range").classList.remove("running");
+        $("start").textContent = mode === "cal" ? "重新校准" : mode === "shot" ? "开始打靶" : "开始测试";
+        const elapsed = (performance.now() - started) / 1000;
+        if (mode === "shot" && shots === 10) scores(elapsed);
+        if (!text)
+          text =
+            mode === "cal"
+              ? "校准已取消。"
+              : mode === "shot"
+                ? `${modeName()}方案 · ${shots} 发命中 ${hits} 发，耗时 ${fmt(elapsed)} 秒。`
+                : `${modeName()}方案 · 水平净移动约 ${fmt(Math.abs(counts) / units)} cm，${yaw < 0 ? "向左" : "向右"}转 ${fmt(Math.abs(yaw))}°。`;
+        if (mode !== "cal" && pick("compare") === "new") $("after").hidden = false;
+        message(text, error);
+        calLabel();
+        hud();
+        scheduleDraw();
+        if (document.pointerLockElement === canvas) document.exitPointerLock();
+      }
+      document.addEventListener("pointerlockchange", () => {
+        if (document.pointerLockElement === canvas) locked();
+        else if (active) finish();
+      });
+      document.addEventListener("pointerlockerror", () => {
+        if (pending)
+          setTimeout(() => {
+            if (pending && !document.pointerLockElement) requestFailed();
+          }, 750);
+      });
+      window.addEventListener("blur", () => {
+        if (active) finish();
+      });
+      $("start").onclick = () => (active ? finish() : begin());
+      $("again").onclick = begin;
+      function adjust(n) {
+        $("fine").value = clamp(num("fine") + n, -30, 30);
+        render();
+        notify(`速度微调 ${$("fineV").textContent}，可重新测试`);
+      }
+      $("slow").onclick = () => adjust(-5);
+      $("fast").onclick = () => adjust(5);
+      document.addEventListener(
+        "wheel",
+        (e) => {
+          if (active) e.preventDefault();
+        },
+        { passive: false },
+      );
+      document.addEventListener("keydown", (e) => {
+        if (!active) return;
+        if (e.code === "Escape") {
+          finish();
+          return;
+        }
+        if (e.code === "Tab" || e.code === "Enter" || e.code.startsWith("Arrow")) e.preventDefault();
+        if (e.code !== "Space") return;
+        e.preventDefault();
+        if (e.repeat || mode === "shot") return;
+        if (mode === "turn") {
+          zero();
+          return;
+        }
+        if (!measuring) {
+          zero();
+          measuring = true;
+          message(`水平移动 ${num("distance")} cm，到终点按空格。`);
+          return;
+        }
+        const dx = Math.abs(counts);
+        if (dx < 30 || Math.abs(verticalCounts) > dx * 0.2) {
+          finish("水平距离过短或偏移太大。请沿尺子直线移动，重新校准。", true);
+          return;
+        }
+        cal = { units: dx / num("distance"), raw };
+        finish(`校准完成：每厘米 ${fmt(cal.units)} 个输入单位。切到「转身测试」试试手感。`);
+      });
+      document.addEventListener("mousemove", (e) => {
+        if (!active || document.pointerLockElement !== canvas || (mode === "cal" && !measuring)) return;
+        const dx = e.movementX,
+          dy = e.movementY;
+        if (!Number.isFinite(dx) || !Number.isFinite(dy)) return;
+        counts += dx;
+        verticalCounts += dy;
+        if (mode !== "cal") {
+          const factor = 360 / (units * workingCm);
+          yaw = counts * factor;
+          if (mode === "shot") pitch = clamp(pitch - dy * factor * num("vertical"), -16, 16);
+        }
+        hud();
+        scheduleDraw();
+      });
+      canvas.addEventListener("mousedown", (e) => {
+        if (!active || mode !== "shot" || e.button !== 0) return;
+        const { w, h, scale, r } = geometry(),
+          [x, y] = point(targetX, targetY);
+        flashGood = Math.hypot(x - w / 2, y - h / 2) <= r;
+        flash = performance.now() + 135;
+        shots++;
+        if (flashGood) hits++;
+        hud();
+        scheduleDraw();
+        if (shots === 10) {
+          finish();
+          return;
+        }
+        // 两套方案使用相同的相对角度序列，方便对照。
+        targetX = yaw + [14, -18, 22, -10, -23, 16, 12, -24, 18, -14][shots];
+        const bound = Math.min(5, Math.max(1, (h / 2 - 69 - r) / scale));
+        targetY = clamp(pitch + [0, 1, -0.7, 0.5, -1, 0.3, -0.5, 1, -0.3, 0.6][shots] * bound, -10, 10);
+      });
+      canvas.oncontextmenu = (e) => {
+        if (active) e.preventDefault();
+      };
+      render();
+    </script>
+  </body>
+</html>
